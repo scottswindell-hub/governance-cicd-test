@@ -64,3 +64,7 @@ and misleading.
 
 Designed for Java services built on Spring, including message-driven workflows and sagas. The review governs the
 workflows and rules accepted in the current baseline; workflows added later are covered once the baseline is updated.
+
+## Governance CI rehearsal
+
+This test repository uses pull requests to verify the FTGO governance check and its analysis link.
