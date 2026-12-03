@@ -73,7 +73,8 @@ jobs:
           }
 
           reason=baseline
-          request "$api/intent?record_version=2"
+          # The check only needs the signed revision, which is included on every approved-record page.
+          request "$api/intent?record_version=2&bounded=1&limit=1"
           revision=$(jq -er 'select(.ok and .record_version == "2") | .revision | select(type == "string" and length > 0)' "$result_file")
           key=$(printf '%s\0' "$REPO" "$PR" "$BASE" "$HEAD" "$merge_base" "$revision" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" | sha256sum)
           payload=$(jq -n --arg rev "$revision" --arg head "$HEAD" --arg base "$BASE" \
